@@ -5,22 +5,25 @@ DOCKER_HOSTS_BINARY_ROOT="/usr/local/bin"
 DOCKER_HOSTS_BINARY="docker-hosts"
 
 if [ "$EUID" -ne 0 ]
-    then echo "Please run this as root"
+    then echo "Please run this script as root"
     exit
 fi
 
 function install() {
-    if [ -x "$(command -v docker-hosts)" ]; then
-        docker-hosts stop
+    if [ $("systemctl status docker-hosts") ]; then
+        uninstall
     fi
     chmod +x "$DOCKER_HOSTS_BINARY"
     cp ./"$DOCKER_HOSTS_BINARY" "$DOCKER_HOSTS_BINARY_ROOT"
+    cp docker-hosts.service /etc/systemd/system
+    systemctl enable docker-hosts.service
+    systemctl start docker-hosts.service
 }
 
 function uninstall() {
-    if [ -x "$(command -v docker-hosts)" ]; then
-        docker-hosts stop
-    fi
+    systemctl stop docker-hosts.service
+    systemctl disable
+    systemctl daemon-reload
     rm "$DOCKER_HOSTS_BINARY"
 }
 
