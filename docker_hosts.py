@@ -174,7 +174,10 @@ class DockerHosts:
             tmp_file_path = os.path.join(os.path.dirname(self.hosts_file_path), HOST_FILE_TMP)
             self.save_copy(self.hosts_file_path, tmp_file_path)
             with open(tmp_file_path, mode='w', encoding=sys.getdefaultencoding()) as new_file:
-                new_file.write('\n'.join(new_lines))
+                contents = '\n'.join(new_lines)
+                if contents and not contents.endswith('\n'):
+                    contents += '\n'
+                new_file.write(contents)
             self.save_copy(tmp_file_path, self.hosts_file_path)
             os.remove(tmp_file_path)
 
