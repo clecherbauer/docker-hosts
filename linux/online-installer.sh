@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-VERSION="v1.2.2"
+VERSION="v.1.2.3"
 
 SOURCE_FILE="docker-hosts.linux64.zip"
 SOURCE_DIR="docker-hosts"
