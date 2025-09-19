@@ -35,15 +35,15 @@ docker run -d \
   --restart always \
   -v /etc/hosts:/etc/hosts \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  registry.gitlab.com/clecherbauer/tools/docker-hosts:v.1.2.3
+  registry.gitlab.com/clecherbauer/tools/docker-hosts:v.1.2.4
 ```
 
 ### Option 2: Native installation
-Download the platform-specific installer from the [v.1.2.3 release](https://gitlab.com/clecherbauer/tools/docker-hosts/-/releases/v.1.2.3) and follow the instructions below:
+Download the platform-specific installer from the [v.1.2.4 release](https://gitlab.com/clecherbauer/tools/docker-hosts/-/releases/v.1.2.4) and follow the instructions below:
 
 - **Linux (tested with Ubuntu 20.04+)**
   ```bash
-  wget -q -O - "https://gitlab.com/clecherbauer/tools/docker-hosts/-/raw/v.1.2.3/linux/online-installer.sh" | sudo bash
+  wget -q -O - "https://gitlab.com/clecherbauer/tools/docker-hosts/-/raw/v.1.2.4/linux/online-installer.sh" | sudo bash
   ```
   The script installs a `docker-hosts` binary to `/usr/local/bin` and registers it as a daemon using the bundled launcher.
 
@@ -55,7 +55,7 @@ Download the platform-specific installer from the [v.1.2.3 release](https://gitl
   ```powershell
   Set-ExecutionPolicy Bypass -Scope Process -Force; \
   [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; \
-  iex ((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/clecherbauer/tools/docker-hosts/-/raw/v.1.2.3/windows/online-installer.ps1'))
+  iex ((New-Object System.Net.WebClient).DownloadString('https://gitlab.com/clecherbauer/tools/docker-hosts/-/raw/v.1.2.4/windows/online-installer.ps1'))
   ```
   The installer registers `docker-hosts` as a Windows Service named `DockerHosts`.
 
